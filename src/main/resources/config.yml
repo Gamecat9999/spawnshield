@@ -1,0 +1,9 @@
+# SpawnShield configuration
+# duration: how many seconds a spawn shield lasts
+duration: 5
+# particle: enable visual particles while shielded
+particle: true
+# particle-type: any valid Bukkit Particle enum name (SPELL, SPELL_WITCH, etc.)
+particle-type: SPELL
+# particle-interval-ticks: how often particles are shown (in server ticks)
+particle-interval-ticks: 5

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SpawnShield — Wiki</title>
+  <style>
+    :root{--bg:#0f1720;--card:#0b1220;--text:#e6eef8;--muted:#9fb0c8;--accent:#2dd4bf}
+    body{font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#071022 0%,var(--bg) 100%);color:var(--text);margin:0;padding:32px}
+    .wrap{max-width:900px;margin:0 auto}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+    header h1{margin:0;font-size:1.4rem}
+    .card{background:var(--card);padding:20px;border-radius:10px;box-shadow:0 6px 20px rgba(3,10,18,.6)}
+    nav{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+    a.btn{background:transparent;border:1px solid rgba(255,255,255,.06);padding:8px 12px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:.95rem}
+    a.btn:hover{border-color:var(--accent);color:var(--text)}
+    h2{margin-top:0}
+    pre{background:#061018;padding:12px;border-radius:8px;color:#b9d6dd;overflow:auto}
+    table{width:100%;border-collapse:collapse;margin:12px 0}
+    th,td{padding:8px;border-bottom:1px solid rgba(255,255,255,.03);text-align:left}
+    footer{margin-top:18px;color:var(--muted);font-size:.9rem}
+    .badge{background:rgba(45,212,191,.12);color:var(--accent);padding:4px 8px;border-radius:6px;font-weight:600;font-size:.85rem}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">SpawnShield</div>
+      <h1>SpawnShield — Simple spawn invulnerability plugin</h1>
+    </header>
+
+    <div class="card">
+      <nav>
+        <a class="btn" href="#overview">Overview</a>
+        <a class="btn" href="#install">Install</a>
+        <a class="btn" href="#config">Config</a>
+        <a class="btn" href="#commands">Commands</a>
+        <a class="btn" href="#usage">Usage</a>
+        <a class="btn" href="#license">License</a>
+      </nav>
+
+      <section id="overview">
+        <h2>Overview</h2>
+        <p class="muted">SpawnShield gives players a short invulnerability "shield" when they respawn and optionally shows particles while protected. It is intentionally small and easy to configure for servers running Paper/Spigot-compatible software.</p>
+
+        <h3>Key features</h3>
+        <ul>
+          <li>Short configurable spawn protection (seconds)</li>
+          <li>Optional particle effect while shielded</li>
+          <li>Simple admin commands to reload config and check status</li>
+        </ul>
+      </section>
+
+      <section id="install">
+        <h2>Install</h2>
+        <ol>
+          <li>Build with Maven (Java 17): <pre>mvn package</pre></li>
+          <li>Copy the produced JAR from <code>target/</code> into your server's <code>plugins/</code> directory</li>
+          <li>Start or restart the server; the plugin creates a default <code>config.yml</code> on first run</li>
+        </ol>
+      </section>
+
+      <section id="config">
+        <h2>Configuration</h2>
+        <p>Default settings are kept in <code>config.yml</code>. Example:</p>
+        <pre># SpawnShield configuration
+ duration: 5
+ particle: true
+ particle-type: SPELL
+ particle-interval-ticks: 5</pre>
+        <p>Options</p>
+        <table>
+          <thead><tr><th>Option</th><th>Type</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>duration</td><td>int (seconds)</td><td>How long the shield lasts after respawn</td></tr>
+            <tr><td>particle</td><td>boolean</td><td>Enable/disable particle effect</td></tr>
+            <tr><td>particle-type</td><td>enum</td><td>Any valid Bukkit <code>Particle</code> name</td></tr>
+            <tr><td>particle-interval-ticks</td><td>int</td><td>Delay between particle spawns (server ticks)</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="commands">
+        <h2>Commands & Permissions</h2>
+        <ul>
+          <li><code>/spawnshield reload</code> — reload config (permission: <code>spawnshield.reload</code>, default OP)</li>
+          <li><code>/spawnshield status</code> — show shield status in-game</li>
+        </ul>
+      </section>
+
+      <section id="usage">
+        <h2>Usage notes</h2>
+        <p>Players receive the shield automatically when they respawn. While shielded, incoming damage is cancelled. The plugin is intentionally minimal so you can extend it or combine it with other mods that manage spawn locations or lobby areas.</p>
+      </section>
+
+      <section id="license">
+        <h2>License</h2>
+        <p>Include a license file as desired. The repository's README suggests MIT by default.</p>
+      </section>
+
+      <footer>
+        <strong>Quick links:</strong> <code>pom.xml</code> • <code>plugin.yml</code> • <code>src/main/resources/config.yml</code>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

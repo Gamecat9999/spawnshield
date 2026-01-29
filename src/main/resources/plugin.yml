@@ -1,0 +1,12 @@
+name: SpawnShield
+main: com.broja.spawnshield.SpawnShield
+version: 1.0
+api-version: "1.20"
+commands:
+  spawnshield:
+    description: Manage SpawnShield
+    usage: /<command> reload|status
+permissions:
+  spawnshield.reload:
+    description: Reload SpawnShield config
+    default: op
